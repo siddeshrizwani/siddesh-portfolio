@@ -1,0 +1,136 @@
+/* src/index.css */
+
+/* 1. Consistent Typography: Inter for UI, Fira Code for technical accents */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap');
+
+@import "tailwindcss";
+
+/* 2. The Centralized Color Palette */
+@theme {
+  --color-sz_brand: #2563eb;
+  /* Primary Action Blue */
+  --color-sz_brand_light: #eff6ff;
+  /* Soft Blue for section backgrounds/tags */
+  --color-sz_dark: #0f172a;
+  /* Deep Slate for Headings (High Contrast) */
+  --color-sz_text: #334155;
+  /* Medium Slate for Body Text (Easy to read) */
+  --color-sz_bg: #ffffff;
+  /* Pure White base */
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-sz_bg);
+    color: var(--color-sz_text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+
+    /* The premium light glassmorphism background */
+    background-image:
+      radial-gradient(at top left, #e0f2fe 0%, transparent 40%),
+      radial-gradient(at bottom right, #ccfbf1 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-sz_dark);
+  }
+
+  /* Consistent Keyboard Navigation Focus (Accessibility) */
+  *:focus-visible {
+    outline: 2px solid var(--color-sz_brand);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* Premium Text Selection Styling */
+  ::selection {
+    background-color: #bfdbfe;
+    /* blue-200 */
+    color: var(--color-sz_dark);
+  }
+
+  /* Custom Clean Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* ==========================================
+   3. Micro-Interactions & Animations
+   ========================================== */
+
+/* Premium Scroll Reveal */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.is-visible {
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Button Ripple & Glow Effect */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-premium::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.6s ease-out, opacity 0.4s ease-out;
+}
+
+.btn-premium:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.btn-premium:active {
+  transform: scale(0.97);
+}
