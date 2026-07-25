@@ -6,6 +6,7 @@ import AboutSection_sz from "./components/AboutSection_sz";
 import ProjectsSection_sz from "./components/ProjectsSection_sz";
 
 import SkillsSection_sz from "./components/SkillsSection_sz";
+import CodingStatsSection_sz from "./components/CodingStatsSection_sz";
 import RevealOnScroll_sz from "./components/RevealOnScroll_sz";
 import ContactSection_sz from "./components/ContactSection_sz";
 import { Briefcase, Mail, MapPin, Send } from "lucide-react";
@@ -27,6 +28,7 @@ const PortfolioApplication_sz = () => {
     "Home",
     "About",
     "Skills",
+    "Coding",
     "Experience",
     "Projects",
     "Contact",
@@ -36,12 +38,12 @@ const PortfolioApplication_sz = () => {
   const careerTimeline_sz = [
     {
       role: "Software Development Intern",
-      company: "Ada insys India Pvt. Ltd",
-      duration: "May 2025 - Jul 2025",
+      company: "Ada Insys India Pvt. Ltd.",
+      duration: "May 2025 – Jul 2025",
       points: [
-        "Spearheaded full-stack development for the No Dues Management System (NDMS) using React.js, Tailwind CSS, Node.js, and PostgreSQL.",
-        "Engineered secure OAuth 2.0 authentication, role-based access control (RBAC), and integrated a PDF generation module.",
-        "Developed a comprehensive Timetable Automation System projected to reduce manual creation effort by 40%.",
+        "Architected backend for the No Dues Management System (NDMS) using Node.js, Express.js, and PostgreSQL; designed relational schema and RESTful APIs for clearance workflows covering 2,000+ students.",
+        "Engineered OAuth 2.0 authentication and role-based access control (RBAC), and integrated a PDF generation module to streamline administrative certificate processing.",
+        "Restructured and optimized PostgreSQL schema and backend logic for a Timetable Automation System (Express.js API layer), implementing conflict-resolution algorithms to reduce manual scheduling effort.",
       ],
     },
   ];
@@ -67,7 +69,12 @@ const PortfolioApplication_sz = () => {
           <SkillsSection_sz />
         </RevealOnScroll_sz>
 
-        {/* 4. Experience Section */}
+        {/* 4. Competitive Programming Stats */}
+        <RevealOnScroll_sz delay={100}>
+          <CodingStatsSection_sz />
+        </RevealOnScroll_sz>
+
+        {/* 5. Experience Section */}
         <RevealOnScroll_sz delay={100}>
           <section id="experience" className="scroll-mt-32">
             <h2 className="text-3xl font-bold text-sz_dark mb-8 flex items-center gap-3">

@@ -28,61 +28,117 @@ const ProjectsSection_sz = () => {
 
   const projectArchive_sz = [
     {
+      identifier: "proj_sports",
+      title: "Live Sports Dashboard",
+      shortDesc:
+        "Real-time WebSocket broadcast engine for live match scores and commentary.",
+      techStack: ["Node.js", "Express.js", "PostgreSQL", "WebSockets", "Docker"],
+      repoLink: "https://github.com/siddeshrizwani/sports-websockets",
+      liveLink: "#",
+      details: {
+        problem:
+          "Delivering live match state and commentary to concurrent clients requires a persistent, low-latency connection — polling-based REST is too slow and resource-heavy.",
+        solution:
+          "Engineered a native WebSocket server (ws library) handling handshake, message parsing, and heartbeat ping/pong to prevent ghost connections, alongside a REST API for state initialization.",
+        decisions:
+          "Built a hybrid architecture: a persistent TCP WebSocket pipe for real-time broadcast and an Express.js REST API with 4 endpoints. PostgreSQL via Drizzle ORM stores `matches` and `commentary` entities. Containerized with Docker.",
+        impact:
+          "Handles 3 core connection lifecycle events with zero ghost connections. Clean separation between stateful WebSocket layer and stateless REST layer makes the system trivially scalable.",
+      },
+    },
+    {
+      identifier: "proj_ledger",
+      title: "Ledger — Bank Transaction System",
+      shortDesc:
+        "Concurrency-safe financial backend with atomic multi-step transaction processing.",
+      techStack: ["Node.js", "Express.js", "MongoDB", "Mongoose"],
+      repoLink: "https://github.com/siddeshrizwani/Ledger",
+      liveLink: "#",
+      details: {
+        problem:
+          "Financial systems face race conditions and partial failure risks — a debit without a corresponding credit leaves accounts in an inconsistent state.",
+        solution:
+          "Built a multi-layered transaction engine with 10 sequential validation steps (balance checks, active account status, idempotency keys) and MongoDB Sessions to group all financial operations atomically.",
+        decisions:
+          "Designed 4 MongoDB collections (Users, Accounts, Transactions, Ledgers) with ObjectId references for relational integrity. Used `startSession()` + transactions to guarantee 100% rollback on any partial failure.",
+        impact:
+          "Zero partial-failure scenarios in testing. Idempotency keys prevent duplicate transaction execution on retries, a production-grade requirement for payment systems.",
+      },
+    },
+    {
       identifier: "proj_nodues",
       title: "No-Dues Management System",
       shortDesc:
-        "Automated clearance workflow application reducing university processing bottlenecks.",
-      techStack: ["Node.js", "PostgreSQL", "React.js"],
-      repoLink: "https://github.com/yourusername/no-dues",
+        "Role-based clearance workflow platform built during internship at Ada Insys.",
+      techStack: ["Node.js", "Express.js", "PostgreSQL", "OAuth 2.0"],
+      repoLink: "https://github.com/siddeshrizwani/no-dues-app",
       liveLink: "#",
       details: {
         problem:
-          "University clearance involved massive manual bottlenecks, causing severe administrative delays for over 2,000 graduating students.",
+          "University clearance for 2,000+ graduating students involved massive manual coordination across departments, causing severe administrative delays.",
         solution:
-          "Architected a centralized, role-based access control (RBAC) web application with automated multi-department approval workflows.",
+          "Architected a centralized RBAC web application with automated multi-department approval workflows, OAuth 2.0 authentication, and a PDF generation module for clearance certificates.",
         decisions:
-          "Chose PostgreSQL over MongoDB to enforce strict relational integrity for student states, and implemented OAuth 2.0 for secure login.",
+          "Chose PostgreSQL over MongoDB to enforce strict relational integrity for student clearance states. Implemented RBAC so each department only sees and acts on their own pending approvals.",
         impact:
-          "Achieved a 30% reduction in processing time for university staff and successfully adopted by 2000+ students.",
+          "Deployed and adopted by 2,000+ students. Reduced clearance processing time significantly and eliminated inter-department coordination overhead.",
       },
     },
     {
-      identifier: "proj_timetable",
-      title: "Timetable Automation Engine",
+      identifier: "proj_chat",
+      title: "Real-Time Chat Application",
       shortDesc:
-        "Algorithmic scheduling system designed to eliminate university class conflicts.",
-      techStack: ["React.js", "Express.js", "PostgreSQL"],
-      repoLink: "https://github.com/yourusername/timetable-engine",
+        "Full-stack MERN chat app with Socket.IO and a personal AI chatbot.",
+      techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "Socket.IO"],
+      repoLink: "https://github.com/siddeshrizwani/real-time-chat-application",
       liveLink: "#",
       details: {
         problem:
-          "Manual timetable generation across 15+ departments led to pervasive scheduling conflicts and inefficient resource allocation.",
+          "Building a feature-complete real-time messaging platform that handles concurrent users, message persistence, and intelligent responses in one cohesive system.",
         solution:
-          "Engineered a modular backend with advanced algorithmic conflict-resolution logic, paired with an interactive drag-and-drop frontend.",
+          "Built a full MERN stack application with Socket.IO for real-time bi-directional messaging, JWT-based auth, and an integrated personal AI chatbot for automated responses.",
         decisions:
-          "Designed an optimized schema for rapid conflict detection and utilized a decoupled Express/React architecture for maximum scalability.",
+          "Socket.IO over raw WebSockets for its fallback support and room-based broadcasting. MongoDB for flexible message schema. React frontend with real-time state sync via socket events.",
         impact:
-          "Projected to reduce manual scheduling effort by 40% and virtually eliminate inter-departmental conflicts.",
+          "Supports real-time group and private messaging with message history persistence and an AI chatbot companion — covering the full feature set of modern social chat applications.",
       },
     },
-    // Add a 3rd project here so the 3-column desktop grid looks full!
     {
-      identifier: "proj_ai_agent",
-      title: "Algorithmic Trading Agent",
+      identifier: "proj_amazonml",
+      title: "Amazon ML Challenge 2025",
       shortDesc:
-        "LLM-powered financial analysis tool utilizing real-time market data.",
-      techStack: ["Python", "LangChain", "LangGraph"],
-      repoLink: "https://github.com/yourusername/trading-agent",
+        "Price prediction transformer — AIR 17 out of 3,000+ teams nationally.",
+      techStack: ["Python", "PyTorch", "Transformers", "Jupyter"],
+      repoLink: "https://github.com/siddeshrizwani/AmazonML-Price-Prediction-Transformer",
       liveLink: "#",
       details: {
         problem:
-          "Analyzing high volumes of technical indicators across multiple Indian stocks manually was too slow to act on market trends.",
+          "Accurately predicting product entity values (dimensions, weights, voltages) from product images is a critical e-commerce automation challenge with a massive, noisy real-world dataset.",
         solution:
-          "Built an autonomous AI agent capable of pulling real-time ticker data, running technical analysis, and generating summarized trade signals.",
+          "Designed and trained a multimodal Transformer-based pipeline that extracts structured numeric attributes from product images, achieving a score of 41.10 on the official leaderboard.",
         decisions:
-          "Implemented LangGraph to create cyclical agent workflows, allowing the model to self-correct its analysis before outputting the final report.",
+          "Used a pre-trained vision transformer backbone for image feature extraction, combined with custom regression heads for each entity type. Applied ensemble techniques to reduce variance across predictions.",
         impact:
-          "Reduced manual chart analysis time by 80% and successfully simulated a profitable paper-trading strategy.",
+          "Ranked AIR 17 out of 3,000+ competing teams nationally in Amazon ML Challenge 2025. Repository has 29 stars on GitHub.",
+      },
+    },
+    {
+      identifier: "proj_ai_resume",
+      title: "AI Resume Analyzer",
+      shortDesc:
+        "Matches candidates to job listings with ATS scoring and AI-generated feedback.",
+      techStack: ["React.js", "React Router", "Puter.js", "JavaScript"],
+      repoLink: "https://github.com/siddeshrizwani/AI-Resume-Analyzer",
+      liveLink: "#",
+      details: {
+        problem:
+          "Job seekers struggle to understand how well their resume aligns with specific job descriptions, and recruiters need automated screening at scale.",
+        solution:
+          "Built a React application with seamless auth, resume upload/storage via Puter.js, and an AI evaluation engine that matches candidates to job listings and generates custom ATS scores.",
+        decisions:
+          "Used Puter.js for serverless file storage and auth, keeping the architecture entirely frontend-driven. React Router for multi-view navigation. AI model evaluates resume content against job description semantics.",
+        impact:
+          "Provides per-listing ATS scores and tailored improvement feedback, giving candidates actionable signals to improve interview call rates.",
       },
     },
   ];

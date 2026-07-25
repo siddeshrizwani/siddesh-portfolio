@@ -5,25 +5,40 @@ import { Cpu, LayoutTemplate, Server, Wrench } from "lucide-react";
 const SkillsSection_sz = () => {
   const skillCategories_sz = [
     {
-      title: "Frontend Engineering",
-      icon: <LayoutTemplate className="w-5 h-5 text-blue-500" />,
-      skills: ["React.js", "Tailwind CSS", "JavaScript (ES6+)", "HTML5/CSS3"],
-    },
-    {
       title: "Backend & Architecture",
       icon: <Server className="w-5 h-5 text-purple-500" />,
       skills: [
         "Node.js",
         "Express.js",
-        "PostgreSQL",
         "RESTful APIs",
+        "WebSockets",
+        "JWT",
         "OAuth 2.0",
+        "RBAC",
       ],
     },
     {
-      title: "Languages & Core Tools",
+      title: "Databases",
+      icon: <Cpu className="w-5 h-5 text-green-500" />,
+      skills: [
+        "PostgreSQL",
+        "MongoDB",
+        "SQLite",
+        "SQL",
+        "Schema Design",
+        "Query Optimization",
+        "Transactions",
+      ],
+    },
+    {
+      title: "Frontend & Tools",
+      icon: <LayoutTemplate className="w-5 h-5 text-blue-500" />,
+      skills: ["React.js", "Tailwind CSS", "HTML5/CSS3", "JavaScript (ES6+)"],
+    },
+    {
+      title: "Languages & DevTools",
       icon: <Wrench className="w-5 h-5 text-orange-500" />,
-      skills: ["Python", "C++", "Git & GitHub", "Figma", "jsPDF"],
+      skills: ["JavaScript", "C++", "Python", "SQL", "Git", "Docker", "Postman"],
     },
   ];
 
@@ -38,7 +53,7 @@ const SkillsSection_sz = () => {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Render Skill Categories */}
         {skillCategories_sz.map((category, idx) => (
           <div

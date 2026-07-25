@@ -16,25 +16,27 @@ const AboutSection_sz = () => {
         {/* Left Column: The Narrative (Who & Why) */}
         <div className="lg:col-span-7 space-y-6 text-lg text-gray-600 leading-relaxed">
           <p>
-            Hello! I'm <strong className="text-sz_dark">Siddesh</strong>, an
-            Electronics and Communication Engineering undergraduate at IIIT
-            Allahabad. While my academic roots give me a deep understanding of
-            hardware and signal processing, my true passion lies in building
-            scalable, intelligent software systems.
+            Hey, I'm <strong className="text-sz_dark">Siddesh</strong> — a
+            backend-focused full-stack engineer and ECE undergraduate at{" "}
+            <strong className="text-sz_dark">IIIT Allahabad (Class of 2027)</strong>.
+            I specialize in designing REST APIs, relational schemas,
+            authentication systems, and real-time backends that actually hold up
+            under load.
           </p>
           <p>
-            I specialize in bridging the gap between complex backend
-            architectures and seamless user experiences. Whether I'm designing a
-            normalized PostgreSQL database for 2000+ university students or
-            training Vision Transformers on a cluster of GPUs, I focus on
-            writing clean, maintainable, and highly optimized code.
+            I recently interned at{" "}
+            <strong className="text-sz_dark">Ada Insys India</strong> where I
+            architected the backend for a No Dues Management System used by 2,000+
+            students — building OAuth 2.0 auth, RBAC workflows, and PostgreSQL
+            schemas from scratch. I also restructured their Timetable Automation
+            System with conflict-resolution algorithms.
           </p>
           <p>
-            Beyond standard web development, I am deeply interested in the
-            intersection of AI and finance—specifically building algorithmic
-            trading agents using tools like LangChain and LangGraph. When I'm
-            not building applications, you can usually find me grinding
-            algorithmic puzzles on LeetCode or competing in AI hackathons.
+            Beyond backend work, I compete in ML challenges — ranked{" "}
+            <strong className="text-sz_dark">AIR 17 at Amazon ML Challenge 2025</strong>{" "}
+            out of 3,000+ teams, placed Top 5 at Eudia x IIITA HackerFest, and
+            selected in the top 1% of 86,000+ teams at Smart India Hackathon 2024.
+            I've also solved 400+ problems on LeetCode, Codeforces, and CodeChef.
           </p>
         </div>
 
@@ -46,11 +48,11 @@ const AboutSection_sz = () => {
             </div>
             <div>
               <h3 className="font-bold text-sz_dark mb-1">
-                Frontend Engineering
+                Backend Engineering
               </h3>
               <p className="text-sm text-gray-500">
-                Building responsive, state-driven interfaces using React and
-                modern CSS frameworks.
+                REST APIs, WebSockets, JWT & OAuth 2.0 auth, and
+                real-time systems using Node.js and Express.js.
               </p>
             </div>
           </div>
@@ -61,11 +63,11 @@ const AboutSection_sz = () => {
             </div>
             <div>
               <h3 className="font-bold text-sz_dark mb-1">
-                Backend Architecture
+                Database Architecture
               </h3>
               <p className="text-sm text-gray-500">
-                Designing secure REST APIs, implementing OAuth/JWT, and
-                optimizing relational databases.
+                PostgreSQL schema design, query optimization, indexing, and
+                transactional integrity with MongoDB.
               </p>
             </div>
           </div>
@@ -75,10 +77,10 @@ const AboutSection_sz = () => {
               <BrainCircuit className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-sz_dark mb-1">Machine Learning</h3>
+              <h3 className="font-bold text-sz_dark mb-1">ML & Competitions</h3>
               <p className="text-sm text-gray-500">
-                Deploying deep learning pipelines and integrating LLM agents
-                into production environments.
+                Transformer-based models, ensemble ML (LightGBM, XGBoost),
+                and top placements at Amazon ML Challenge & hackathons.
               </p>
             </div>
           </div>
